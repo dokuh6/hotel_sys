@@ -17,9 +17,9 @@
 
     {% if success_message %}
         <p style="color: green;">{{ success_message|e }}</p> {# Success message is already translated in PHP #}
-        <p><a href="{{ site_url }}/login.php">{{ t('common', 'login_link_text', 'ログインページへ') }}</a></p>
+        <p><a href="{{ site_url|trim('/') }}/login">{{ t('common', 'login_link_text', 'ログインページへ') }}</a></p>
     {% else %}
-        <form method="POST" action="{{ site_url }}/register.php"> {# Assuming site_url does not end with / #}
+        <form method="POST" action="{{ site_url|trim('/') }}/register">
             <input type="hidden" name="csrf_token" value="{{ csrf_token|e('html_attr') }}">
             <div>
                 <label for="name">{{ t('register', 'name_label', '氏名') }} <span style="color:red;">*</span>:</label>

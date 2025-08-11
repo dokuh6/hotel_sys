@@ -15,7 +15,7 @@
         </div>
     {% endif %}
 
-    <form method="POST" action="{{ site_url }}/login.php"> {# Assuming site_url does not end with / #}
+    <form method="POST" action="{{ site_url|trim('/') }}/login">
         <input type="hidden" name="csrf_token" value="{{ csrf_token|e('html_attr') }}">
         <div>
             <label for="email">{{ t('login', 'email_label', 'メールアドレス:') }}</label>
