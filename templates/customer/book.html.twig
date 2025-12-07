@@ -1,0 +1,55 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block content %}
+<h2>{{ __('confirm_booking') }}</h2>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">Room Details</div>
+            <div class="card-body">
+                <h5>{{ attribute(room_type, 'name_' ~ lang) }}</h5>
+                <p>{{ attribute(room_type, 'description_' ~ lang) }}</p>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Check-in:</strong> {{ check_in }}<br>
+                        <strong>Check-out:</strong> {{ check_out }}<br>
+                        <strong>Nights:</strong> {{ nights }}
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <strong>{{ __('price_per_night') }}:</strong> ¥{{ room_type.base_price|number_format }}<br>
+                        <h4 class="mt-2">{{ __('total_price') }}: ¥{{ total_price|number_format }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Guest Information</div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label>{{ __('name') }}</label>
+                        <input type="text" name="name" class="form-control" value="{{ user_data.name }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>{{ __('email') }}</label>
+                        <input type="email" name="email" class="form-control" value="{{ user_data.email }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>{{ __('phone') }}</label>
+                        <input type="text" name="phone" class="form-control" value="{{ user_data.phone }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 btn-lg">{{ __('confirm_booking') }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

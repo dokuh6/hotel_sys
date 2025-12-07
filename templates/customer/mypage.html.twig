@@ -1,0 +1,33 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block content %}
+<h2>{{ __('my_page') }}</h2>
+<h4>Booking History</h4>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>Room Type</th>
+            <th>Dates</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ attribute(booking, 'name_' ~ lang) }}</td>
+            <td>{{ booking.check_in }} ~ {{ booking.check_out }}</td>
+            <td>¥{{ booking.total_price|number_format }}</td>
+            <td>{{ booking.status }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No bookings found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'home' => 'ホーム',
+    'search' => '検索',
+    'login' => 'ログイン',
+    'register' => '会員登録',
+    'logout' => 'ログアウト',
+    'my_page' => 'マイページ',
+    'room_list' => '部屋一覧',
+    'check_in' => 'チェックイン日',
+    'check_out' => 'チェックアウト日',
+    'guests' => '人数',
+    'search_button' => '検索する',
+    'welcome' => 'ようこそ',
+    'book_now' => '予約する',
+    'price_per_night' => '1泊料金',
+    'total_price' => '合計金額',
+    'confirm_booking' => '予約を確定する',
+    'name' => '氏名',
+    'email' => 'メールアドレス',
+    'phone' => '電話番号',
+    'password' => 'パスワード',
+    'booking_success' => '予約が完了しました。',
+    'login_failed' => 'メールアドレスまたはパスワードが間違っています。',
+];

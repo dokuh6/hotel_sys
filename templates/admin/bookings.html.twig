@@ -1,0 +1,52 @@
+{% extends "layouts/admin_base.html.twig" %}
+
+{% block content %}
+<h2>Booking Management</h2>
+
+{% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+{% endif %}
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Guest</th>
+            <th>Dates</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.id }}</td>
+            <td>
+                {{ b.user_name }}<br>
+                <small>{{ b.user_email }}</small>
+            </td>
+            <td>{{ b.check_in }} ~ {{ b.check_out }}</td>
+            <td>¥{{ b.total_price|number_format }}</td>
+            <td>
+                <span class="badge bg-{{ b.status == 'confirmed' ? 'success' : (b.status == 'cancelled' ? 'danger' : 'warning') }}">{{ b.status }}</span>
+            </td>
+            <td>
+                <form method="post" action="?action=update_status" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ b.id }}">
+                    <select name="status" onchange="this.form.submit()" class="form-select form-select-sm">
+                        <option value="confirmed" {{ b.status == 'confirmed' ? 'selected' : '' }}>Confirmed</option>
+                        <option value="cancelled" {{ b.status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                        <option value="pending" {{ b.status == 'pending' ? 'selected' : '' }}>Pending</option>
+                    </select>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

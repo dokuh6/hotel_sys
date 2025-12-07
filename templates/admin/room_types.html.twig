@@ -1,0 +1,123 @@
+{% extends "layouts/admin_base.html.twig" %}
+
+{% block content %}
+<h2>Room Type Management</h2>
+
+{% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+{% endif %}
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="card mb-4">
+    <div class="card-header">Add New Room Type</div>
+    <div class="card-body">
+        <form method="post" action="?action=add">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="name_ja" class="form-control" placeholder="Name (JA)" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="name_en" class="form-control" placeholder="Name (EN)" required>
+                </div>
+                <div class="col-md-6">
+                    <textarea name="description_ja" class="form-control" placeholder="Description (JA)"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <textarea name="description_en" class="form-control" placeholder="Description (EN)"></textarea>
+                </div>
+                <div class="col-md-4">
+                    <input type="number" name="capacity" class="form-control" placeholder="Capacity" required>
+                </div>
+                <div class="col-md-4">
+                    <input type="number" name="base_price" class="form-control" placeholder="Base Price" required>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Add Type</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name (JA/EN)</th>
+            <th>Capacity</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for type in room_types %}
+        <tr>
+            <td>{{ type.id }}</td>
+            <td>{{ type.name_ja }} / {{ type.name_en }}</td>
+            <td>{{ type.capacity }}</td>
+            <td>{{ type.base_price }}</td>
+            <td>
+                <!-- Simple Edit Modal Trigger could go here, for now using direct form for delete only in list, but structure allows edit -->
+                 <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ type.id }}">Edit</button>
+                <form method="post" action="?action=delete" onsubmit="return confirm('Are you sure?');" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ type.id }}">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal{{ type.id }}" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <form method="post" action="?action=edit">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Room Type</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ type.id }}">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label>Name (JA)</label>
+                                            <input type="text" name="name_ja" class="form-control" value="{{ type.name_ja }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Name (EN)</label>
+                                            <input type="text" name="name_en" class="form-control" value="{{ type.name_en }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Desc (JA)</label>
+                                            <textarea name="description_ja" class="form-control">{{ type.description_ja }}</textarea>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Desc (EN)</label>
+                                            <textarea name="description_en" class="form-control">{{ type.description_en }}</textarea>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Capacity</label>
+                                            <input type="number" name="capacity" class="form-control" value="{{ type.capacity }}" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Base Price</label>
+                                            <input type="number" name="base_price" class="form-control" value="{{ type.base_price }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">{{ __('welcome') }}</h1>
+        <p class="col-md-8 fs-4">Find your perfect stay.</p>
+
+        <form method="get" class="row g-3 mt-4">
+            <div class="col-md-3">
+                <label class="form-label">{{ __('check_in') }}</label>
+                <input type="date" name="check_in" class="form-control" value="{{ search.check_in }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">{{ __('check_out') }}</label>
+                <input type="date" name="check_out" class="form-control" value="{{ search.check_out }}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{ __('guests') }}</label>
+                <input type="number" name="guests" class="form-control" value="{{ search.guests }}" min="1">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">{{ __('search_button') }}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2>{{ __('room_list') }}</h2>
+<div class="row">
+    {% for room in rooms %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <!-- <img src="{{ room.image_path }}" class="card-img-top" alt="..."> -->
+            <div class="card-body">
+                <h5 class="card-title">{{ attribute(room, 'name_' ~ lang) }}</h5>
+                <p class="card-text">{{ attribute(room, 'description_' ~ lang) }}</p>
+                <p class="card-text">
+                    <strong>¥{{ room.base_price|number_format }}</strong> / night<br>
+                    Capacity: {{ room.capacity }}
+                </p>
+                {% if search.check_in %}
+                    <a href="book.php?room_type_id={{ room.id }}&check_in={{ search.check_in }}&check_out={{ search.check_out }}&guests={{ search.guests }}" class="btn btn-primary">{{ __('book_now') }}</a>
+                {% else %}
+                    <button class="btn btn-secondary" disabled>Select Dates first</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+        <p>No rooms found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
