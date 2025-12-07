@@ -1,0 +1,116 @@
+{% extends "layouts/admin_base.html.twig" %}
+
+{% block content %}
+<h2>Room Management</h2>
+
+{% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+{% endif %}
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="card mb-4">
+    <div class="card-header">Add New Room</div>
+    <div class="card-body">
+        <form method="post" action="?action=add">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="row">
+                <div class="col-md-3">
+                    <select name="room_type_id" class="form-select" required>
+                        <option value="">Select Type</option>
+                        {% for type in room_types %}
+                            <option value="{{ type.id }}">{{ type.name_ja }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="room_number" class="form-control" placeholder="Room Number" required>
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="available">Available</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Add Room</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Number</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ room.id }}</td>
+            <td>{{ room.room_number }}</td>
+            <td>{{ room.type_name }}</td>
+            <td>
+                <span class="badge bg-{{ room.status == 'available' ? 'success' : 'warning' }}">{{ room.status }}</span>
+            </td>
+            <td>
+                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ room.id }}">Edit</button>
+                <form method="post" action="?action=delete" onsubmit="return confirm('Are you sure?');" style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ room.id }}">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal{{ room.id }}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form method="post" action="?action=edit">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Room</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ room.id }}">
+                                    <div class="mb-3">
+                                        <label>Type</label>
+                                        <select name="room_type_id" class="form-select" required>
+                                            {% for type in room_types %}
+                                                <option value="{{ type.id }}" {{ type.id == room.room_type_id ? 'selected' : '' }}>{{ type.name_ja }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Number</label>
+                                        <input type="text" name="room_number" class="form-control" value="{{ room.room_number }}" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Status</label>
+                                        <select name="status" class="form-select">
+                                            <option value="available" {{ room.status == 'available' ? 'selected' : '' }}>Available</option>
+                                            <option value="maintenance" {{ room.status == 'maintenance' ? 'selected' : '' }}>Maintenance</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

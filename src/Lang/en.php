@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'home' => 'Home',
+    'search' => 'Search',
+    'login' => 'Login',
+    'register' => 'Register',
+    'logout' => 'Logout',
+    'my_page' => 'My Page',
+    'room_list' => 'Room List',
+    'check_in' => 'Check-in Date',
+    'check_out' => 'Check-out Date',
+    'guests' => 'Guests',
+    'search_button' => 'Search',
+    'welcome' => 'Welcome',
+    'book_now' => 'Book Now',
+    'price_per_night' => 'Price per night',
+    'total_price' => 'Total Price',
+    'confirm_booking' => 'Confirm Booking',
+    'name' => 'Name',
+    'email' => 'Email',
+    'phone' => 'Phone',
+    'password' => 'Password',
+    'booking_success' => 'Booking completed successfully.',
+    'login_failed' => 'Invalid email or password.',
+];
